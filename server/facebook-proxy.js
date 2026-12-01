@@ -703,8 +703,11 @@ function buildDownloadOpts(format, audioQuality, mergeQuality, outBase) {
   }
 
   const extraCli = ['--socket-timeout','20','--sleep-requests','0.75','--retry-sleep','http:5',...facebookExtractorArgs, ...ytdlpOptionalForceIpv4Args()];
-  if (format === 'webm') extraCli.push('--recode-video', 'webm');
-  if (format === 'mp4') extraCli.push('--remux-video', 'mp4');
+  if (format === 'webm') {
+    extraCli.push('--recode-video', 'webm', '--postprocessor-args',
+      'VideoConvertor+ffmpeg_o:-c:v libvpx-vp9 -deadline realtime -cpu-used 6 -threads 2 -c:a libopus');
+  }
+  if (format === 'mp4') extraCli.push('--format-sort', 'res,vcodec:h264', '--remux-video', 'mp4');
   if (extraCli.length > 0) {
     downloadOpts.additionalOptions = extraCli;
   }
