@@ -20,3 +20,10 @@ test('metadata cache coalesces duplicate requests, expires data, bounds storage,
 test('upstream messages do not expose credential-bearing URLs',()=>{
  const error=upstreamError('HTTP 429 https://user:secret@proxy.example');assert.equal(error.status,429);assert.ok(!error.message.includes('secret'));assert.equal(error.retryAfter,60);
 });
+
+test('recognizes Facebook registered-user responses and keeps the message readable', () => {
+  const error = upstreamError('This video is only available for registered users. Use --cookies for authentication.');
+  assert.equal(error.status, 422);
+  assert.match(error.message, /without signing in/);
+  assert.doesNotMatch(error.message, /cookies/);
+});

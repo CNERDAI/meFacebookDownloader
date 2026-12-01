@@ -19,7 +19,7 @@ function loadSettings(): { defaultFormat: DownloadFormat; defaultQuality: Downlo
     if (raw) {
       const parsed = JSON.parse(raw);
       return {
-        includeDetails: parsed.includeDetails === true,
+        includeDetails: parsed.detailsPreferenceVersion !== 1 || parsed.includeDetails !== false,
         defaultFormat: parsed.defaultFormat || 'mp3',
         defaultQuality: parsed.defaultQuality || 'best',
       };
@@ -27,12 +27,12 @@ function loadSettings(): { defaultFormat: DownloadFormat; defaultQuality: Downlo
   } catch {
     // Fall through to defaults
   }
-  return { includeDetails: false, defaultFormat: 'mp3', defaultQuality: 'best' };
+  return { includeDetails: true, defaultFormat: 'mp3', defaultQuality: 'best' };
 }
 
 function persist(state: { defaultFormat: DownloadFormat; defaultQuality: DownloadQuality; includeDetails: boolean }) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, detailsPreferenceVersion: 1 }));
   } catch {
     // Storage unavailable
   }

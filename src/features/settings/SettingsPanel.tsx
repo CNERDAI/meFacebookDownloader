@@ -24,7 +24,7 @@ export function SettingsPanel() {
       <h2 className="text-lg font-semibold text-white mb-6">Settings</h2>
 
       <div className="space-y-5">
-        <label className="flex gap-2 text-sm text-slate-300"><input type="checkbox" checked={includeDetails} onChange={e => setIncludeDetails(e.target.checked)} />Pull all transcript details here by default</label>
+        <label className="flex gap-2 text-sm text-slate-300"><input type="checkbox" checked={includeDetails} onChange={e => setIncludeDetails(e.target.checked)} />Include post text, video details, and transcript by default</label>
         <div>
           <label htmlFor="default-format" className="block text-xs text-slate-400 mb-1.5">Default Format</label>
           <select id="default-format"

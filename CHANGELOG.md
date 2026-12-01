@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Include post text, video details, and the transcript by default. Show available post text at preview and add collection to older Library items.
+- Resolve Share links that lead to a Facebook story by trying its equivalent public post. Explain when a video remains unavailable without signing in.
+
 ## 1.0.1
 
 - Show a readable lookup error when the hosting gateway replaces the Facebook API response.

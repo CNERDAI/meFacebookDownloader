@@ -51,10 +51,11 @@ export function UrlInput({ onVideoFound }: UrlInputProps) {
             <Link className="w-4 h-4" />
           </div>
           <input
+            aria-label="Facebook video or Share link"
             type="url"
             value={url}
             onChange={(e) => { setUrl(e.target.value); setError(''); }}
-            placeholder="Enter Facebook video URL…"
+            placeholder="Paste a Facebook video, Reel, or Share link…"
             className="w-full bg-surface-800 border border-surface-700 rounded-lg pl-10 pr-3 py-2.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-brand-500 transition-colors"
             onKeyDown={(e) => { if (e.key === 'Enter') handleSubmit(); }}
             disabled={isLoading}

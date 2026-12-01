@@ -40,6 +40,17 @@ export function directFacebookUrl(value) {
   return null;
 }
 
+// A Share link can redirect to story.php even when the same post has a public post page.
+export function facebookPostUrl(sourceUrl) {
+  const direct = directFacebookUrl(sourceUrl);
+  if (!direct) return null;
+  const url = new URL(direct);
+  if (url.pathname !== '/story.php' && url.pathname !== '/permalink.php') return null;
+  const owner = url.searchParams.get('id');
+  const post = url.searchParams.get('story_fbid');
+  return `https://www.facebook.com/${owner}/posts/${post}/`;
+}
+
 function isShareUrl(url) {
   return shortHosts.has(url.hostname)
     ? /^\/[\w-]+\/?$/u.test(url.pathname)

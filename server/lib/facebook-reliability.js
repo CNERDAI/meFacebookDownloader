@@ -1,8 +1,8 @@
 export function upstreamError(text = '') {
   const limited = /429|too many requests|not a bot|bot.check/i.test(text);
   const error = new Error(limited ? 'Facebook is temporarily limiting requests. Please wait a minute and try again. Collected details are retained.' : 'Facebook retrieval failed or timed out. Please try again shortly.');
-  if (!limited && /login|log in|sign in|private|not available|unavailable|no video formats|unsupported url/i.test(text)) {
-    return Object.assign(new Error('Facebook did not make this video available without signing in. Try a public video or Reel.'), { status: 422 });
+  if (!limited && /login|log in|sign in|registered users|logged[ -]in|private|not available|unavailable|no video formats|no video found|unsupported url/i.test(text)) {
+    return Object.assign(new Error('Facebook did not provide a playable video for this link without signing in. If the video is public, try its direct video or Reel URL.'), { status: 422 });
   }
   error.status = limited ? 429 : 502;
   error.retryAfter = limited ? 60 : 5;

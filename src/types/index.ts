@@ -17,6 +17,7 @@ export interface VideoInfo {
   duration: number;
   channelName: string;
   thumbnailUrl: string;
+  description?: string | null;
   availableVideoQualities: VideoQualityOption[];
 }
 

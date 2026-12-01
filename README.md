@@ -9,8 +9,8 @@ Download authorized public Facebook videos as MP4, WebM, MP3, or M4A. Collect th
 ## Using the app
 
 1. Paste a public Facebook Watch, page video, single-video post, or Reel URL and select **Find video**. Facebook share links work when they redirect to a supported public video. If a link requires signing in, try the direct public video URL.
-2. Pick a format and quality. For transcription, select **Captions first** or **Full audio transcription**. Captions first uses source captions when Facebook provides them and can transcribe the audio with whisper.cpp when captions are unavailable.
-3. Open **Library** to revisit saved history and transcripts on this browser. Use **Copy** or **Save** to export text, Markdown, or JSON. Media files go to your browser’s download folder. The switcher opens the other downloader, which has its own Library and Settings.
+2. Pick a format and quality. Post text, video details, and transcription are included by default. Select **Captions first** or **Full audio transcription**. Captions first uses source captions when Facebook provides them and can transcribe the audio with whisper.cpp when captions are unavailable.
+3. Open **Library** to revisit saved history and transcripts on this browser. Select **Get post text and transcript** on an older item collected without details. Use **Copy** or **Save** to export text, Markdown, or JSON. Media files go to your browser’s download folder. The switcher opens the other downloader, which has its own Library and Settings.
 
 Only download content you own or have permission to use.
 

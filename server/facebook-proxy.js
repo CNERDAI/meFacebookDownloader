@@ -1,4 +1,4 @@
-import { directFacebookUrl, resolveFacebookUrl } from './lib/facebook-url.js';
+import { directFacebookUrl, facebookPostUrl, resolveFacebookUrl } from './lib/facebook-url.js';
 import { facebookGate, createMetadataCache, upstreamError, } from './lib/facebook-reliability.js';
 import { enrich, metadata, whisperHealth, transcriptionQueue } from './lib/details.js';
 import express from 'express';
@@ -626,14 +626,29 @@ function jobQueuePosition(jobId) {
   return i === -1 ? 0 : i + 1;
 }
 
+async function findFacebookVideo(sourceUrl) {
+  try {
+    return { sourceUrl, info: await fetchFacebookDumpJson(sourceUrl) };
+  } catch (error) {
+    const publicPost = facebookPostUrl(sourceUrl);
+    if (error.status !== 422 || !publicPost) throw error;
+    try {
+      return { sourceUrl: publicPost, info: await fetchFacebookDumpJson(publicPost) };
+    } catch (fallbackError) {
+      if (fallbackError.status === 422) throw error;
+      throw fallbackError;
+    }
+  }
+}
+
 app.post('/api/facebook/info', async (req, res) => {
   if (!req.is('application/json')) return res.status(415).json({ error: 'Send a JSON request.' });
   try {
-    const sourceUrl = directFacebookUrl(req.body?.url) || await facebookGate(() => resolveFacebookUrl(req.body?.url));
-    if (!sourceUrl) {
+    const resolved = directFacebookUrl(req.body?.url) || await facebookGate(() => resolveFacebookUrl(req.body?.url));
+    if (!resolved) {
       return res.status(400).json({ error: 'Paste a public Facebook video, Reel, or a share link that opens one without signing in.' });
     }
-    const info = await fetchFacebookDumpJson(sourceUrl);
+    const { sourceUrl, info } = await findFacebookVideo(resolved);
     return res.json({
       videoId: String(info.id),
       sourceUrl,
@@ -641,6 +656,7 @@ app.post('/api/facebook/info', async (req, res) => {
       duration: info.duration || 0,
       channelName: info.channel || info.uploader || '',
       thumbnailUrl: info.thumbnail || '',
+      description: typeof info.description === 'string' && info.description.trim() ? info.description : null,
       availableVideoQualities: extractAvailableVideoQualities(info.formats),
     });
   } catch (error) {

@@ -157,9 +157,9 @@ export function VideoPreview({ video, onDownload, onDismiss }: VideoPreviewProps
           </label>}
           <div className="flex flex-wrap items-end justify-between gap-3">
             {format !== 'details' ? <label className="flex-1 min-w-48 text-xs text-slate-300">
-              <span className="flex items-center gap-2"><input type="checkbox" checked={includeDetails} onChange={e => setIncludeDetails(e.target.checked)} className="accent-brand-500" />Pull all transcript details here</span>
-              <span className="block mt-1 text-slate-400">Save the description, video details, and full transcript. Choose the transcript source above.</span>
-            </label> : <p className="flex-1 text-xs text-slate-400">Collect description, metadata, and transcript without saving a media file to your computer.</p>}
+              <span className="flex items-center gap-2"><input type="checkbox" checked={includeDetails} onChange={e => setIncludeDetails(e.target.checked)} className="accent-brand-500" />Include post text, video details, and transcript</span>
+
+            </label> : <p className="flex-1 text-xs text-slate-400">Collect post text, video details, and transcript without downloading a media file.</p>}
           <Button
             variant="primary"
             size="md"
@@ -178,6 +178,12 @@ export function VideoPreview({ video, onDownload, onDismiss }: VideoPreviewProps
           </div>
         </div>
       </div>
+      {video.description?.trim() && (
+        <details open className="border-t border-surface-700 p-4 text-sm text-slate-300">
+          <summary className="cursor-pointer font-medium">Post text</summary>
+          <p className="mt-2 max-h-40 overflow-y-auto whitespace-pre-wrap break-words">{video.description}</p>
+        </details>
+      )}
     </div>
   );
 }

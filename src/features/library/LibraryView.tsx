@@ -96,7 +96,12 @@ export function LibraryView() {
               </button>
             </div>
             </div>
-            <details className="mt-3"><summary className="text-sm text-slate-300 cursor-pointer">Details and transcript</summary><VideoDetailsPanel entry={entry} /></details>
+            {entry.includeDetails ? (
+              <details className="mt-3">
+                <summary className="text-sm text-slate-300 cursor-pointer">Post text, video details, and transcript</summary>
+                <VideoDetailsPanel entry={entry} />
+              </details>
+            ) : <VideoDetailsPanel entry={entry} />}
           </div>
         ))}
       </div>

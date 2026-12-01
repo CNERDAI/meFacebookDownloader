@@ -26,3 +26,17 @@ test('follows only Facebook video share redirects', async () => {
     assert.equal(await resolveFacebookUrl(url, () => assert.fail('Unexpected request')), null);
   }
 });
+
+test('a story redirect yields only the corresponding Facebook post as a fallback', async () => {
+  const { facebookPostUrl } = await import('../server/lib/facebook-url.js');
+  const redirect = new Response(null, {
+    status: 302,
+    headers: { location: '/story.php?story_fbid=1737048565094970&id=100063695285173&rdid=tracking' },
+  });
+  const story = await resolveFacebookUrl('https://www.facebook.com/share/r/18BD9JsGmE/', async () => redirect);
+  assert.equal(story, 'https://www.facebook.com/story.php?story_fbid=1737048565094970&id=100063695285173');
+  assert.equal(facebookPostUrl(story), 'https://www.facebook.com/100063695285173/posts/1737048565094970/');
+  assert.equal(facebookPostUrl('https://facebook.com/permalink.php?story_fbid=pfbidValid&id=123'), 'https://www.facebook.com/123/posts/pfbidValid/');
+  assert.equal(facebookPostUrl('https://facebook.com/story.php?story_fbid=123&id=invalid'), null);
+  assert.equal(facebookPostUrl(watch), null);
+});
