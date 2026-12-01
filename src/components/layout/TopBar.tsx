@@ -10,9 +10,11 @@ interface TopBarProps {
 
 export function TopBar({ activeTab, onTabChange, hasPendingWork }: TopBarProps) {
   const local = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
-  const otherAppUrl = local
-    ? `http://${window.location.hostname}:3000/`
-    : 'https://meyoutubedownloader.cnerd.ai/';
+  const downloaders = [
+    { name: 'YouTube', port: 3000, host: 'meyoutubedownloader.cnerd.ai' },
+    { name: 'Facebook', port: 3010, host: 'mefacebookdownloader.cnerd.ai' },
+    { name: 'LinkedIn', port: 3020, host: 'melinkedindownloader.cnerd.ai' },
+  ];
 
   return (
     <header className="flex items-center justify-between px-4 py-2.5 bg-gradient-to-r from-surface-900 via-surface-900 to-surface-850 border-b border-surface-700 shrink-0 gap-2">
@@ -38,15 +40,21 @@ export function TopBar({ activeTab, onTabChange, hasPendingWork }: TopBarProps) 
             <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-slate-400" />
           </summary>
           <nav aria-label="Downloaders" className="absolute top-full left-0 mt-2 w-max rounded-lg border border-surface-700 bg-surface-900 p-1 shadow-lg">
-            <span aria-current="page" className="block px-3 py-2 text-xs font-semibold text-brand-400">meFacebookDownloader</span>
-            <a
-              href={otherAppUrl}
-              target={hasPendingWork ? '_blank' : undefined}
-              rel={hasPendingWork ? 'noopener noreferrer' : undefined}
-              className="block rounded px-3 py-2 text-xs text-white hover:bg-surface-800 focus-visible:outline-2 focus-visible:outline-brand-400"
-            >
-              meYouTubeDownloader{hasPendingWork && ' (opens in a new tab)'}
-            </a>
+            {downloaders.map(app => app.name === 'Facebook' ? (
+              <span key={app.name} aria-current="page" className="block px-3 py-2 text-xs font-semibold text-brand-400">
+                {app.name} Downloader
+              </span>
+            ) : (
+              <a
+                key={app.name}
+                href={local ? `http://${window.location.hostname}:${app.port}/` : `https://${app.host}/`}
+                target={hasPendingWork ? '_blank' : undefined}
+                rel={hasPendingWork ? 'noopener noreferrer' : undefined}
+                className="block rounded px-3 py-2 text-xs text-white hover:bg-surface-800 focus-visible:outline-2 focus-visible:outline-brand-400"
+              >
+                {app.name} Downloader{hasPendingWork && ' (opens in a new tab)'}
+              </a>
+            ))}
           </nav>
         </details>
       </div>

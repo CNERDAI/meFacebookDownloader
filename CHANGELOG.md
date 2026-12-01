@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Added LinkedIn Downloader to the upper-left app switcher.
+
 ## 1.0.2
 
 - Include post text, video details, and the transcript by default. Show available post text at preview and add collection to older Library items.
