@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Added one-click toolbar shortcuts for YouTube, Facebook, LinkedIn, and X. The downloader menu includes all four apps.
+
 ## 1.0.3
 
 - Added LinkedIn Downloader to the upper-left app switcher.
