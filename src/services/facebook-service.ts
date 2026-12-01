@@ -114,22 +114,14 @@ export async function getVideoInfo(url: string): Promise<VideoInfo> {
     signal: AbortSignal.timeout(120000),
   });
   if (!res.ok) {
-    const raw = await res.text().catch(() => '');
-    let message = '';
-    if (raw) {
-      try {
-        const body = JSON.parse(raw) as { error?: string };
-        if (typeof body.error === 'string' && body.error.trim()) {
-          message = body.error.trim();
-        } else {
-          message = raw.trim();
-        }
-      } catch {
-        message = raw.trim();
-      }
+    const body = await res.json().catch(() => null) as { error?: string } | null;
+    if (typeof body?.error === 'string' && body.error.trim()) {
+      throw new Error(body.error.trim());
     }
-    const statusLabel = `HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ''}`;
-    throw new Error(message || statusLabel);
+    if (res.status === 429) {
+      throw new Error('Facebook is temporarily limiting requests. Wait a minute and try again.');
+    }
+    throw new Error('Could not retrieve this Facebook video. Try the direct public video or Reel URL.');
   }
   const data = (await res.json()) as VideoInfo & { availableVideoQualities?: VideoInfo['availableVideoQualities'] };
   return {
